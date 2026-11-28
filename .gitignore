@@ -6,3 +6,4 @@ asic/pe/runs/
 
 # macOS clutter
 .DS_Store
+*.vcd

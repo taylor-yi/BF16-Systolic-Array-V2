@@ -11,7 +11,8 @@ module controller import sa_pkg::*; (
     output logic array_en,
     output logic array_clear,
     output logic drain_en,
-    output logic done
+    output logic done,
+    output logic busy
 );
     typedef enum logic [1:0] {IDLE, LOAD, COMPUTE, DRAIN} state_t;
     state_t state, next_state;
@@ -21,6 +22,8 @@ module controller import sa_pkg::*; (
     localparam CTR_WIDTH      = $clog2(LOAD_CYCLES + COMPUTE_CYCLES + 2);
 
     logic [CTR_WIDTH-1:0] cycle_cnt;
+    
+    assign busy = (state != IDLE);
 
     always_ff @(posedge clk or negedge rst) begin
         if (!rst)
