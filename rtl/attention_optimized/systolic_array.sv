@@ -58,7 +58,7 @@ module systolic_array import sa_pkg::*; (
         end
 
         for (c = 0; c < N; c++) begin : out
-            assign result_out[32*c +: 16] = res_flat[32*((N-1)*N + c) +: 16];
+            assign result_out[32*c +: 32] = res_flat[32*((N-1)*N + c) +: 32];
         end
     endgenerate
 endmodule

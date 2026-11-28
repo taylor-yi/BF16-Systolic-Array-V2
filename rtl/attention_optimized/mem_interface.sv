@@ -2,7 +2,6 @@
 // Row r of A (and column r of B) is delayed r extra cycles so matching
 // elements meet in the right PE. Results come out of the array one row per
 // cycle during drain (bottom row first) and get shifted into result_matrix.
-`timescale 1ns/1ps
 module mem_interface import sa_pkg::*; (
     input logic clk,
     input logic rst,
@@ -17,7 +16,7 @@ module mem_interface import sa_pkg::*; (
     // output logic result_valid
     output logic [N*32-1:0] out_row,
     output logic out_valid,
-    output logic [$clog2(N)-1:0] out_row_idx,
+    output logic [$clog2(N)-1:0] out_row_idx
 );
     genvar i, j;
     generate
@@ -48,10 +47,14 @@ module mem_interface import sa_pkg::*; (
 
     always_ff @(posedge clk or negedge rst) begin
         if (!rst) begin
-            // reset
+            out_valid   <= 1'b0;
+            out_row     <= '0;
+            out_row_idx <= '0;
         end else begin
             out_valid <= drain_en;
-            out_row <= result_in;
+            out_row   <= result_in;
+            if (!drain_en)      out_row_idx <= $clog2(N)'(N-1);
+            else if (out_valid) out_row_idx <= out_row_idx - 1'b1;
         end
     end
 
