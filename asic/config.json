@@ -47,6 +47,12 @@
           "u_array.row[3].col[3].pe": { "location": [741.06, 108.80], "orientation": "N" }
       }
     }
-  }
+  },
+
+  "RUN_POST_GRT_DESIGN_REPAIR": true,
+  "DESIGN_REPAIR_MAX_SLEW_PCT": 30,
+  "DESIGN_REPAIR_MAX_CAP_PCT": 30,
+  "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 30,
+  "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 30
 
 }
