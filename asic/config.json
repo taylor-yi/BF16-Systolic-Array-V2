@@ -56,6 +56,12 @@
   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 30,
 
   "DESIGN_REPAIR_MAX_WIRE_LENGTH": 400,
-  "GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH": 400
+  "GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH": 400,
+  "EXTRA_EXCLUDED_CELLS": [
+    "sky130_fd_sc_hd__clkdlybuf4s*",
+    "sky130_fd_sc_hd__buf_1",
+    "sky130_fd_sc_hd__clkbuf_1"
+  ],
+  "SYNTH_CLK_DRIVING_CELL": "sky130_fd_sc_hd__clkbuf_16/X"
 
 }
